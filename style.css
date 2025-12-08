@@ -1,0 +1,163 @@
+:root{
+  --blue: #1f4e89;
+  --blue-dark: #163b66;
+  --muted: #6b7280;
+}
+
+*{box-sizing:border-box}
+html,body {height:100%; margin:0}
+body {
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg,#eaf5ff, #d7eaff);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+}
+
+/* Card */
+.card{
+  background: #fff;
+  border-radius: 10px;
+  padding: 20px;
+  width: 350px;
+  box-shadow: 0 4px 8px rgba(10,20,40,0.08);
+  transition: transform .28s, box-shadow .28s;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 15px; /* space between form fields */
+}
+
+
+.card:hover{
+  transform: translateY(-10px);
+  box-shadow: 0 30px 90px rgba(10,20,40,0.28);
+}
+
+.logo{
+  width: 90px;
+  display: block;
+  margin: 0 auto 10px;
+}
+
+.title{
+  text-align:center;
+  margin-bottom: 15px;
+}
+
+/* Hide radios */
+input[type="radio"]{ display:none; }
+
+/* Tab labels */
+.tab-labels{
+  display:flex;
+  background:#f3f6fb;
+  border-radius:10px;
+  overflow:hidden;
+  position:relative;
+}
+
+.tab-labels label{
+  flex:1;
+  text-align:center;
+  padding:10px;
+  font-weight:bold;
+  cursor:pointer;
+  color: var(--muted);
+  transition: color 0.2s, background 0.2s;
+}
+
+.tab-indicator{
+  position:absolute;
+  bottom:0;
+  left:0;
+  width:50%;
+  height:4px;
+  background: var(--blue);
+  transition: transform 0.3s ease;
+}
+
+#tab-create:checked ~ .tab-labels .tab-indicator{
+  transform: translateX(100%);
+}
+
+#tab-login:checked ~ .tab-labels label[for="tab-login"],
+#tab-create:checked ~ .tab-labels label[for="tab-create"]{
+  background: var(--blue);
+  color: white;
+}
+
+/* Content */
+.content-wrap{
+  position:relative;
+  margin-top:15px;
+  min-height: 300px;
+}
+
+.panel{
+  position:absolute;
+  /* display: block; */
+  /* display: flex; */
+  top:0; left:0; right:0;
+  opacity:0;
+  transform: translateX(20px);
+  transition: opacity 0.4s ease, transform 0.4s ease;
+  pointer-events:none;
+}
+
+#tab-login:checked ~ .content-wrap .panel-login{
+  opacity:1;
+  transform: translateX(0);
+  pointer-events:auto;
+}
+
+#tab-create:checked ~ .content-wrap .panel-create{
+  opacity:1;
+  transform: translateX(0);
+  pointer-events:auto;
+}
+
+.subtitle{
+  font-size:13px;
+  color: #555;
+  margin-bottom:15px;
+}
+
+label{
+  font-weight:bold;
+  font-size:14px;
+  display:block;
+  margin-bottom:5px;
+}
+
+input{
+  width:100%;
+  padding:8px;
+  margin-bottom:15px;
+  border:1px solid #ccc;
+  border-radius:6px;
+}
+
+.btn{
+  width:100%;
+  background: var(--blue);
+  color:white;
+  padding:10px;
+  border:none;
+  border-radius:6px;
+  font-weight:bold;
+  cursor:pointer;
+}
+
+.btn:hover{
+  background: var(--blue-dark);
+}
+
+.link{
+  display:block;
+  text-align:center;
+  margin-top:10px;
+  color: #444;
+}
+.link:hover{ text-decoration: underline; }

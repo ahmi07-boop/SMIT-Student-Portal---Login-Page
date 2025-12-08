@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>SMIT Student Portal</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="page">
+    <section class="card">
+      <img src="https://student.saylaniwelfare.com/assets/logo.6lrMPvRL.png" alt="SMIT Logo" class="logo">
+      <h1 class="title">Student Portal</h1>
+
+      <!-- radios first so sibling selector works -->
+      <input type="radio" name="tab" id="tab-login" checked>
+      <input type="radio" name="tab" id="tab-create">
+
+      <!-- tab labels -->
+      <div class="tab-labels">
+        <label for="tab-login">Login</label>
+        <label for="tab-create">Create a Password</label>
+        <span class="tab-indicator"></span>
+      </div>
+
+      <!-- content -->
+      <div class="content-wrap">
+
+        <!-- Login -->
+        <section class="panel panel-login">
+          <h2>Login</h2>
+          <p class="subtitle">
+            Kindly provide the CNIC number and password used during SMIT course registration.
+          </p>
+
+          <form class="form" id="loginForm" action="https://lms.saylanimit.com/" method="GET">
+            <label for="cnic">CNIC *</label>
+            <input id="cnic" type="text" placeholder="Enter CNIC" required>
+
+            <label for="password">Password *</label>
+            <input id="password" type="password" placeholder="Enter Password" required>
+
+            <button type="submit" class="btn">LOGIN</button>
+          </form>
+
+          <a href="#" class="link">Login as teacher</a>
+        </section>
+
+        <!-- Create Password -->
+        <section class="panel panel-create">
+          <h2>Create a Password</h2>
+          <p class="subtitle">
+            Kindly provide the CNIC number and DOB used during SMIT course registration.
+          </p>
+
+          <form class="form" id="createForm">
+            <label for="cnic-create">CNIC *</label>
+            <input id="cnic-create" type="text" placeholder="Enter CNIC" required>
+
+            <label for="dob">Date of Birth *</label>
+            <input id="dob" type="date" placeholder="DD/MM/YYYY" required>
+
+            <label for="password-create">Password *</label>
+            <input id="password-create" type="password" placeholder="Password" required>
+
+            <button type="submit" class="btn">SUBMIT</button>
+          </form>
+        </section>
+      </div>
+    </section>
+  </main>
+
+<script>
+/* -------------------------
+   LOGIN FORM LOCALSTORAGE
+--------------------------*/
+document.getElementById("loginForm").addEventListener("submit", function () {
+  const cnic = document.getElementById("cnic").value;
+  const password = document.getElementById("password").value;
+
+  const loginData = {
+    cnic,
+    password,
+    savedAt: new Date().toISOString()
+  };
+
+  localStorage.setItem("loginInfo", JSON.stringify(loginData));
+});
+
+/* ------------------------------------
+   CREATE PASSWORD FORM LOCALSTORAGE
+-------------------------------------*/
+document.getElementById("createForm").addEventListener("submit", function (e) {
+  e.preventDefault(); // prevent page refresh so you can save first
+
+  const cnic = document.getElementById("cnic-create").value;
+  const dob = document.getElementById("dob").value;
+  const password = document.getElementById("password-create").value;
+
+  const createInfo = {
+    cnic,
+    dob,
+    password,
+    savedAt: new Date().toISOString()
+  };
+
+  localStorage.setItem("passwordCreationInfo", JSON.stringify(createInfo));
+
+  alert("Password created & saved in localStorage!");
+});
+</script>
+
+</body>
+</html>
